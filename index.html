@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>開拓島</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="join">
+<div class="card">
+<h1>🏝️ 開拓島</h1>
+<p style="color:#9fc3dd">友達と遊ぶ資源交易ボードゲーム（2〜4人）。同じ合言葉を入力した人が同じ部屋に入ります。</p>
+<input id="jname" placeholder="あなたの名前" maxlength="12">
+<input id="jroom" placeholder="合言葉（部屋名）" maxlength="20">
+<button class="go" style="width:100%" onclick="doJoin()">参加 / 部屋を作る</button>
+<div id="jerr" style="color:#ff8a80;margin-top:8px"></div>
+</div>
+</div>
+<div id="lobby" hidden>
+<div class="card">
+<h1>🏝️ 開拓島</h1>
+<div>合言葉: <b id="lcode"></b></div>
+<p style="color:#9fc3dd">同じURLを開いて同じ合言葉で入ってもらってください。</p>
+<div id="lplayers"></div>
+<div id="lbtn" style="margin-top:12px"></div>
+<div style="margin-top:10px"><button class="alt" onclick="doLeave()">🚪 部屋を出る</button></div>
+</div>
+<div class="card"><div id="log0" style="font-size:12.5px;color:#9fc3dd"></div></div>
+</div>
+<div id="game" hidden>
+<div id="banner"><span id="btxt"></span><button id="leave" class="alt" onclick="doLeave()">🚪 退出</button></div><div id="mini"></div>
+<div class="main">
+<div id="boardwrap"><svg id="board" viewBox="-5.3 -4.9 10.6 9.8"></svg>
+<div id="zoom"><button class="alt" aria-label="拡大" onclick="zoomBtn(1.4)">＋</button><button class="alt" aria-label="縮小" onclick="zoomBtn(1/1.4)">－</button><button class="alt" aria-label="全体表示" onclick="resetZoom()">⌂</button></div></div>
+<div class="side">
+<div id="tabs"><button data-tab="play" onclick="setTab('play')">🎲 操作</button><button data-tab="players" onclick="setTab('players')">👥 プレイヤー</button><button data-tab="log" onclick="setTab('log')">💬 ログ</button></div>
+<div id="sheet">
+<div class="card" data-t="players"><h3>プレイヤー</h3><div id="players"></div></div>
+<div class="card" data-t="play"><h3>あなたの手札</h3><div id="hand"></div></div>
+<div class="card" id="controls" data-t="play"></div>
+<div class="card" data-t="log">
+<h3>ログ / チャット</h3>
+<div id="log"></div>
+<form id="chatform"><input id="chat" placeholder="メッセージ" maxlength="200" autocomplete="off"><button class="alt">送信</button></form>
+</div>
+</div>
+</div>
+</div>
+<div id="modal"></div>
+</div>
+<div id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
