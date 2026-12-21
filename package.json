@@ -1,0 +1,13 @@
+{
+  "name": "kaitakujima",
+  "version": "1.0.0",
+  "description": "開拓島 - 友達とブラウザで遊ぶ資源交易ボードゲーム",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}
